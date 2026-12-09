@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About Me</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <header>
+      <h1>About Me</h1>
+      <p>Get to know more about me and my love for crochet!</p>
+    </header>
+
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+    </nav>
+
+    <main>
+      <h2>A Little Bit About Me</h2>
+      <p>Hello! My name is Rachael and one of my favorite relaxing hobbies is crocheting. I love being about to take my ideas and bring them to life with yarn!</p>
+      <h2>My Favorite Part of Crochet</h2>
+      <p>My favorite part about crocheting is seeing my final project come together. Crocheting can be time consuming and deatiled, so seeing all of my hard work come together in the end is very rewarding.</p>
+      <h2>What's Your Favorite Crochet Project?</h2>
+
+      <form id="crochetForm">
+        <label for="visitorName">Your Name:</label>
+        <input type="text" id="visitorName" required>
+        <br><br>
+        <label for="favoriteProject">Favorite Project:</label>
+        <input type="text" id="favoriteProject" required>
+        <br><br>
+        <button type="submit">Submit</button>
+      </form>
+
+      <p id="formMessage" aria-live="polite"></p>
+    </main>
+    <footer>
+      <p>Made with love!</p>
+    </footer>
+    <script>
+      document.getElementById("crochetForm").onsubmit = function(event) {
+
+        event.preventDefault();
+
+        let name = document.getElementById("visitorName").value;
+        let project = document.getElementById("favoriteProject").value;
+
+        let namePattern = /^[A-Za-z ]+$/;
+
+        if (!namePattern.test(name)) {
+          document.getElementById("formMessage").innerHTML =
+            "Please enter a name using only letters.";
+          return;
+        }
+
+        document.getElementById("formMessage").innerHTML =
+          "Thanks " + name + "! Your favorite project is " + project + ".";
+        document.getElementById("formMessage").style.color = "#45244d";
+
+      };
+    </script>
+  </body>
+</html>
